@@ -1,0 +1,43 @@
+version: 2
+updates:
+  # Maven dependencies (Quarkus, jSerialComm, Paho, plugins)
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: weekly
+      day: saturday
+      timezone: Europe/Berlin
+    open-pull-requests-limit: 10
+    groups:
+      quarkus:
+        patterns:
+          - "io.quarkus*"
+      maven-plugins:
+        patterns:
+          - "org.apache.maven.plugins:*"
+
+  # Base images in the Dockerfile
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+      day: saturday
+      timezone: Europe/Berlin
+    ignore:
+      # stay on Java 21 (matches maven.compiler.release in pom.xml)
+      - dependency-name: "eclipse-temurin"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "maven"
+        update-types: ["version-update:semver-major"]
+
+  # Actions used in .github/workflows
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: saturday
+      timezone: Europe/Berlin
+    groups:
+      github-actions:
+        patterns:
+          - "*"
