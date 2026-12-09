@@ -24,11 +24,14 @@ updates:
       day: saturday
       timezone: Europe/Berlin
     ignore:
-      # stay on Java 21 (matches maven.compiler.release in pom.xml)
+      # Stay on the current Java LTS (maven.compiler.release in pom.xml).
+      # The runtime tag (25-jre) carries the Java version as its major version.
       - dependency-name: "eclipse-temurin"
         update-types: ["version-update:semver-major"]
+      # The build image tag (3.10.0-eclipse-temurin-25) hides the Java version in its
+      # suffix, so Dependabot proposes non-LTS JDKs as Maven minor/patch updates.
+      # Update this image by hand together with the Java version.
       - dependency-name: "maven"
-        update-types: ["version-update:semver-major"]
 
   # Actions used in .github/workflows
   - package-ecosystem: github-actions

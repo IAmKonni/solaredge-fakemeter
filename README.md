@@ -96,7 +96,7 @@ docker compose logs -f
 * Build für einen Raspberry Pi von einem x86-Rechner aus:
   `docker buildx build --platform linux/arm64 -t solaredge-fakemeter:latest --load .`
   (der Java-Build läuft auf der Build-Plattform, nur das Runtime-Image ist arm64).
-* Ohne Docker (JDK 21 + Maven): `mvn package` und dann `java -jar target/quarkus-app/quarkus-run.jar`.
+* Ohne Docker (JDK 25 + Maven): `mvn package` und dann `java -jar target/quarkus-app/quarkus-run.jar`.
   Die Konfiguration liegt in diesem Fall in `config/application.yaml` relativ zum Arbeitsverzeichnis.
 
 ## Konfiguration
