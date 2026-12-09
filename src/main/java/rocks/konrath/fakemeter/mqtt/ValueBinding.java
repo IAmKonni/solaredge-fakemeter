@@ -1,7 +1,7 @@
 package rocks.konrath.fakemeter.mqtt;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import rocks.konrath.fakemeter.config.FakeMeterConfig.ValueSource;
 import rocks.konrath.fakemeter.model.Quantity;
 
@@ -54,8 +54,8 @@ public record ValueBinding(Quantity quantity, String topic, JsonPath path, doubl
         if (node.isBoolean()) {
             return OptionalDouble.of(node.booleanValue() ? 1 : 0);
         }
-        if (node.isTextual()) {
-            return parseNumber(node.textValue());
+        if (node.isString()) {
+            return parseNumber(node.stringValue());
         }
         return OptionalDouble.empty();
     }
