@@ -75,3 +75,14 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: Update Docker Hub description from README
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master' && env.DOCKER_USER != ''
+        uses: peter-evans/dockerhub-description@v4
+        with:
+          username: ${{ secrets.DOCKER_USER }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+          repository: ${{ env.DOCKER_USER }}/${{ env.IMAGE_NAME }}
+          short-description: Emulates a SolarEdge SE-MTR-3Y-400V-A Modbus RTU energy meter from MQTT data
+          readme-filepath: ./README.md
+          enable-url-completion: true
