@@ -68,7 +68,7 @@ als Hex-Dump geloggt.
 
 ## Installation
 
-Fertige Multi-Arch-Images (amd64, arm64, arm/v7) werden per GitHub Actions gebaut und
+Fertige Multi-Arch-Images (amd64, arm64) werden per GitHub Actions gebaut und
 veröffentlicht:
 
 * GitHub Container Registry: `ghcr.io/iamkonni/solaredge-fakemeter`
