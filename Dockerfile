@@ -1,5 +1,5 @@
 # ---- build stage ---------------------------------------------------------
-FROM --platform=$BUILDPLATFORM maven:3.10.0-eclipse-temurin-27 AS build
+FROM --platform=$BUILDPLATFORM maven:3.10.0-eclipse-temurin-25 AS build
 WORKDIR /build
 COPY pom.xml .
 RUN mvn -B -q dependency:go-offline
@@ -9,7 +9,7 @@ RUN mvn -B package -DskipTests=${SKIP_TESTS}
 
 # ---- runtime stage -------------------------------------------------------
 # glibc based image: jSerialComm ships native libraries for x86_64, armv7 and aarch64
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre
 
 # non-root user; membership in "dialout" (gid 20 on Debian/Ubuntu/Raspberry Pi OS hosts)
 # grants access to /dev/ttyUSB*
