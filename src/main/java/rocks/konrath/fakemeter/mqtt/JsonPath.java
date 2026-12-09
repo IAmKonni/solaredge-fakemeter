@@ -1,7 +1,7 @@
 package rocks.konrath.fakemeter.mqtt;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.core.JsonPointer;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.core.JsonPointer;
 
 import java.util.ArrayList;
 import java.util.List;
