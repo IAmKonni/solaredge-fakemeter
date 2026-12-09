@@ -1,0 +1,5 @@
+target/
+config/
+config-example/
+.git/
+*.md

@@ -1,0 +1,77 @@
+# solaredge-fakemeter - installation specific configuration
+# Copy to ./config/application.yaml - it is mounted to /app/config/application.yaml
+# inside the container.
+# Every key not set here falls back to the built-in default (see README).
+
+fakemeter:
+  mqtt:
+    broker-url: tcp://192.168.1.10:1883
+    client-id: solaredge-fakemeter
+    # username: fakemeter
+    # password: secret
+
+  modbus:
+    # Use the stable by-id path of your USB-RS485 adapter if possible
+    port: /dev/ttyUSB0
+    baud-rate: 9600
+    parity: none
+    # Must match the "Device ID" of the meter in SetApp
+    unit-id: 2
+
+  meter:
+    ct-current: 100
+    # Stop answering the inverter if no power value arrived for this long
+    # (the inverter then falls back to its fail-safe behaviour).
+    stale-timeout: 15s
+    stale-behavior: silent
+
+  # ---------------------------------------------------------------------------
+  # Value sources. Key = quantity, see README for the full list.
+  #   topic:      MQTT topic (wildcards + and # allowed)
+  #   json-path:  optional field in a JSON payload (SML.Power_curr, data[0].value,
+  #               ['1.8.0'], or JSON pointer /SML/Power_curr). Without json-path
+  #               the payload must be a plain number ("230.4" or "230.4 V").
+  #   scale:      multiplier (e.g. 0.001 for Wh -> kWh), default 1
+  #   offset:     added after scaling, default 0
+  #   invert:     negate the value, default false
+  # Units: W, var, VA, V, A, Hz, kWh.
+  # Power sign: positive = import from grid, negative = export to grid.
+  # ---------------------------------------------------------------------------
+  values:
+    # JSON object, e.g. Tasmota SML: {"Time":"...","SML":{"Total_in":1234.5,"Total_out":567.8,"Power_curr":-1520}}
+    power-total:
+      topic: tele/lesekopf/SENSOR
+      json-path: SML.Power_curr
+    import-energy:
+      topic: tele/lesekopf/SENSOR
+      json-path: SML.Total_in
+    export-energy:
+      topic: tele/lesekopf/SENSOR
+      json-path: SML.Total_out
+
+    # Optional per-phase power (if missing it is derived from power-total)
+    power-l1:
+      topic: tele/lesekopf/SENSOR
+      json-path: SML.Power_L1
+    power-l2:
+      topic: tele/lesekopf/SENSOR
+      json-path: SML.Power_L2
+    power-l3:
+      topic: tele/lesekopf/SENSOR
+      json-path: SML.Power_L3
+
+    # Primitive values on separate topics
+    voltage-l1:
+      topic: lesekopf/voltage/l1
+    voltage-l2:
+      topic: lesekopf/voltage/l2
+    voltage-l3:
+      topic: lesekopf/voltage/l3
+    current-l1:
+      topic: lesekopf/current/l1
+    current-l2:
+      topic: lesekopf/current/l2
+    current-l3:
+      topic: lesekopf/current/l3
+    frequency:
+      topic: lesekopf/frequency

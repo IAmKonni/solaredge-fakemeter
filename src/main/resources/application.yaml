@@ -1,0 +1,68 @@
+# Built-in defaults. Do not put your installation specific settings here - mount
+# your own config/application.yaml into the container instead (see README).
+
+quarkus:
+  application:
+    name: solaredge-fakemeter
+  banner:
+    enabled: false
+  http:
+    port: 8080
+  log:
+    console:
+      format: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%c{1.}] %s%e%n"
+    category:
+      "fakemeter":
+        level: INFO
+      "org.eclipse.paho":
+        level: WARN
+
+fakemeter:
+  mqtt:
+    enabled: true
+    broker-url: tcp://localhost:1883
+    client-id: solaredge-fakemeter
+    qos: 0
+  modbus:
+    enabled: true
+    port: /dev/ttyUSB0
+    baud-rate: 9600
+    data-bits: 8
+    stop-bits: 1
+    parity: none
+    unit-id: 2
+    frame-gap: 50ms
+    rs485-mode: false
+    log-frames: false
+  meter:
+    serial-number: 218170710
+    model-code: 202
+    firmware-version: 31
+    ct-current: 100
+    nominal-voltage: 230
+    nominal-frequency: 50
+    stale-timeout: 15s
+    stale-behavior: silent
+    word-order: low-word-first
+
+"%test":
+  fakemeter:
+    mqtt:
+      enabled: false
+    modbus:
+      enabled: false
+    values:
+      power-total:
+        topic: test/sml
+        json-path: SML.Power_curr
+      import-energy:
+        topic: test/sml
+        json-path: SML.Total_in
+      export-energy:
+        topic: test/sml
+        json-path: SML.Total_out
+      voltage-l1:
+        topic: test/voltage/l1
+      frequency:
+        topic: test/freq
+        scale: 0.01
