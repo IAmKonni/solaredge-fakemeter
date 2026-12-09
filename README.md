@@ -68,6 +68,18 @@ als Hex-Dump geloggt.
 
 ## Installation
 
+Fertige Multi-Arch-Images (amd64, arm64, arm/v7) werden per GitHub Actions gebaut und
+veröffentlicht:
+
+* GitHub Container Registry: `ghcr.io/iamkonni/solaredge-fakemeter`
+* Docker Hub: `<docker-user>/solaredge-fakemeter`
+
+Tags: `latest` (Stand von `master`), `1.2.3`/`1.2`/`1` bei Git-Tags `v1.2.3`, `sha-<commit>`.
+Um das fertige Image zu nutzen, im `docker-compose.yml` die Zeile `build: .` entfernen und
+`image:` auf eines der Images setzen.
+
+Selbst bauen:
+
 ```bash
 git clone <repo> solaredge-fakemeter && cd solaredge-fakemeter
 mkdir config && cp config-example/application.yaml config/
