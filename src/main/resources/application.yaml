@@ -12,7 +12,7 @@ quarkus:
     console:
       format: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%c{1.}] %s%e%n"
     category:
-      "fakemeter":
+      "rocks.konrath.fakemeter":
         level: INFO
       "org.eclipse.paho":
         level: WARN
